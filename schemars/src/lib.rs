@@ -9,7 +9,7 @@
 #[cfg(not(feature = "preserve_order"))]
 pub type Map<K, V> = std::collections::BTreeMap<K, V>;
 #[cfg(feature = "preserve_order")]
-pub type Map<K, V> = indexmap::IndexMap<K, V, indexmap::DefaultHashBuilder>;
+pub type Map<K, V> = indexmap::IndexMap<K, V, std::collections::hash_map::RandomState>;
 /// The set type used by schemars types.
 ///
 /// Currently a `BTreeSet`, but this may change to a different implementation
