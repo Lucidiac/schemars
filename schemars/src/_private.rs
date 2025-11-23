@@ -70,7 +70,7 @@ pub fn new_externally_tagged_enum(variant: &str, sub_schema: Schema) -> Schema {
         instance_type: Some(InstanceType::Object.into()),
         object: Some(Box::new(ObjectValidation {
             properties: {
-                let mut props = Map::new();
+                let mut props = Map::with_hasher(Default::default());
                 props.insert(variant.to_owned(), sub_schema);
                 props
             },
@@ -107,7 +107,7 @@ pub fn new_internally_tagged_enum(
         instance_type: Some(InstanceType::Object.into()),
         object: Some(Box::new(ObjectValidation {
             properties: {
-                let mut props = Map::new();
+                let mut props = Map::with_hasher(Default::default());
                 props.insert(tag_name.to_owned(), tag_schema);
                 props
             },

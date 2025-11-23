@@ -270,7 +270,7 @@ impl<'a> serde::Serializer for Serializer<'a> {
     fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, Self::Error> {
         Ok(SerializeMap {
             gen: self.gen,
-            properties: Map::new(),
+            properties: Map::with_hasher(Default::default()),
             current_key: None,
             title: "",
         })
@@ -284,7 +284,7 @@ impl<'a> serde::Serializer for Serializer<'a> {
         let title = if self.include_title { name } else { "" };
         Ok(SerializeMap {
             gen: self.gen,
-            properties: Map::new(),
+            properties: Map::with_hasher(Default::default()),
             current_key: None,
             title,
         })
